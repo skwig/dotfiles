@@ -8,6 +8,8 @@
 }:
 
 {
+  imports = [ ./remote-desktop-login ];
+
   environment.systemPackages = with pkgs-unstable; [
     hyprls
     hyprshot
@@ -87,11 +89,6 @@
       default_session = {
         command = "${pkgs-unstable.tuigreet}/bin/tuigreet --remember --time --asterisks --cmd 'uwsm start -- hyprland-uwsm.desktop'";
       };
-      # initial_session = {
-      #   command = "uwsm start hyprland-uwsm.desktop";
-      #   user = username;
-      # };
-      # default_session = initial_session;
     };
     useTextGreeter = true;
   };
