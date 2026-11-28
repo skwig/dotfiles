@@ -64,6 +64,7 @@
 
     serviceConfig = {
       ExecStart = "${pkgs-skwig.quickshell-skwig-dms}/bin/skwig-dms";
+      Environment = "QS_DISABLE_CRASH_HANDLER=1";
       Restart = "always";
     };
   };
