@@ -24,7 +24,16 @@ fi
 
 while read -r session _; do
   [[ -n "$session" ]] || continue
-  if ! session_type=$(loginctl show-session "$session" --property=Type --value); then
+  if ! session_class=$(loginctl show-session "$session" --property=Class --value --no-pager) ||
+     [[ -z "$session_class" ]]; then
+    echo "Cannot inspect class of session $session; refusing to restart greetd." >&2
+    exit 1
+  fi
+  # The greeter may itself be reported as Wayland (e.g. through global XDG
+  # variables). It is the session we intend to replace, not a user desktop.
+  [[ "$session_class" == greeter ]] && continue
+
+  if ! session_type=$(loginctl show-session "$session" --property=Type --value --no-pager); then
     echo "Cannot inspect session $session; refusing to restart greetd." >&2
     exit 1
   fi

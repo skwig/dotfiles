@@ -1,6 +1,7 @@
 """Exercise the real shell scripts without root or access to the system bus."""
 
 import fcntl
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -36,6 +37,7 @@ class DesktopLoginTests(unittest.TestCase):
             "TEST_UID": "0",
             "TEST_SESSIONS": "1 1000 alice seat0 200 user - no -\n",
             "TEST_SESSION_TYPE": "tty",
+            "TEST_SESSION_CLASS": "user",
         }
         self.executable("id", 'import os; print(os.environ["TEST_UID"])')
         self.executable("greetd", """
@@ -44,16 +46,25 @@ assert not (pathlib.Path(os.environ['DESKTOP_LOGIN_STATE_DIR']) / 'request').exi
 print(' '.join(sys.argv[1:]))
 """)
         self.executable("loginctl", """
-import os, sys
+import json, os, sys
 if sys.argv[1:] == ['list-sessions', '--no-legend', '--no-pager']:
     if os.environ.get('TEST_LIST_FAIL'):
         sys.exit(1)
     print(os.environ['TEST_SESSIONS'], end='')
-elif (len(sys.argv) == 5 and sys.argv[1] == 'show-session'
-      and sys.argv[3:] == ['--property=Type', '--value']):
+elif (sys.argv[1] == 'show-session' and sys.argv[3:] in (
+      ['--property=Type', '--value'],
+      ['--property=Type', '--value', '--no-pager'],
+      ['--property=Class', '--value', '--no-pager'])):
     if os.environ.get('TEST_SHOW_FAIL'):
         sys.exit(1)
-    print(os.environ['TEST_SESSION_TYPE'])
+    if sys.argv[3] == '--property=Class':
+        if os.environ.get('TEST_CLASS_FAIL'):
+            sys.exit(1)
+        classes = json.loads(os.environ.get('TEST_SESSION_CLASSES', '{}'))
+        print(classes.get(sys.argv[2], os.environ['TEST_SESSION_CLASS']))
+    else:
+        types = json.loads(os.environ.get('TEST_SESSION_TYPES', '{}'))
+        print(types.get(sys.argv[2], os.environ['TEST_SESSION_TYPE']))
 else:
     sys.exit('Unexpected loginctl arguments: ' + repr(sys.argv))
 """)
@@ -163,6 +174,64 @@ sys.exit(1 if os.environ.get('TEST_RESTART_FAIL') else 0)
                 self.assertIn("graphical session", result.stderr)
                 self.assertFalse(self.calls.exists())
                 self.assertFalse((self.state / "request").exists())
+
+    def test_graphical_greeter_does_not_prevent_login(self):
+        result = self.run_script(
+            "desktop-login.sh",
+            TEST_SESSIONS="1 996 greeter seat0 2183 greeter tty1 no -\n",
+            TEST_SESSION_CLASS="greeter",
+            TEST_SESSION_TYPE="wayland",
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(self.calls.exists())
+
+    def test_blackbox_greeter_managers_and_ssh_allow_login(self):
+        result = self.run_script(
+            "desktop-login.sh",
+            TEST_SESSIONS=(
+                "1 996 greeter seat0 2183 greeter tty1 no -\n"
+                "2 996 greeter - 2224 manager-early - no -\n"
+                "3 1000 skwig - 2899 user pts/0 no -\n"
+                "4 1000 skwig - 2911 manager - no -\n"
+            ),
+            TEST_SESSION_CLASSES=json.dumps({
+                "1": "greeter", "2": "manager-early", "3": "user", "4": "manager",
+            }),
+            TEST_SESSION_TYPES=json.dumps({
+                "1": "wayland", "2": "unspecified", "3": "tty", "4": "unspecified",
+            }),
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(self.calls.exists())
+
+    def test_greeter_does_not_hide_later_graphical_user(self):
+        result = self.run_script(
+            "desktop-login.sh",
+            TEST_SESSIONS=(
+                "1 996 greeter seat0 2183 greeter tty1 no -\n"
+                "5 1000 skwig seat0 3000 user tty2 no -\n"
+            ),
+            TEST_SESSION_CLASSES=json.dumps({"1": "greeter", "5": "user"}),
+            TEST_SESSION_TYPE="wayland",
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("graphical session", result.stderr)
+        self.assertFalse(self.calls.exists())
+        self.assertFalse((self.state / "request").exists())
+
+    def test_session_class_inspection_failure_prevents_restart(self):
+        result = self.run_script("desktop-login.sh", TEST_CLASS_FAIL="1")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("session", result.stderr)
+        self.assertFalse(self.calls.exists())
+        self.assertFalse((self.state / "request").exists())
+
+    def test_empty_session_class_prevents_restart(self):
+        result = self.run_script("desktop-login.sh", TEST_SESSION_CLASS="")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("session", result.stderr)
+        self.assertFalse(self.calls.exists())
+        self.assertFalse((self.state / "request").exists())
 
     def test_session_enumeration_failure_prevents_restart(self):
         result = self.run_script("desktop-login.sh", TEST_LIST_FAIL="1")

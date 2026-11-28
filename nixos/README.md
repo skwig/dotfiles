@@ -16,9 +16,10 @@ Replace `desktop` with the SSH host. Normal sudo authentication is required; no
 passwordless sudo rule is added. The command takes no arguments and starts only
 the NixOS configuration's `username` account.
 
-The helper refuses if logind reports an existing Wayland/X11 session, cannot
-inspect sessions, or another request is in progress. Otherwise it publishes a
-root-only request and restarts greetd. A fixed greetd launcher consumes the
+The helper ignores logind sessions with `Class=greeter`, even when their type is
+Wayland. It refuses if logind reports any other existing Wayland/X11 session,
+cannot inspect sessions, or another request is in progress. Otherwise it
+publishes a root-only request and restarts greetd. A fixed greetd launcher consumes the
 request **before** starting the configured user's Hyprland/UWSM session. Logging
 out returns to the existing tuigreet greeter; subsequent greetd starts and normal
 boots do not automatically log in.

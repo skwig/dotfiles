@@ -61,3 +61,17 @@
 - [x] Obtain plan approval and isolated-worktree consent.
 - [x] Task 1: implementation and tests.
 - [x] Task 2: verification and PR.
+
+## Deployment follow-up: greeter reported as Wayland (2026-11-28)
+
+- [x] Confirm from blackbox diagnostics that tuigreet has `Class=greeter` and
+  `Type=wayland`, while the SSH session has `Class=user` and `Type=tty`.
+- [x] Reproduce the false refusal in regression tests before changing the guard
+  (22 tests, four expected failures).
+- [x] Inspect `Class` before `Type`, fail closed on missing/failed class lookup,
+  and skip only exact `Class=greeter`; retain refusal of genuine user desktops.
+- [x] Verify all 22 tests, Bash syntax, the actual blackbox helper/unit Nix build
+  (including ShellCheck), and an independent read-only review.
+
+Delivery uses the existing PR. Deployment/retry on blackbox remains a user
+action, not an agent-initiated live session restart.
