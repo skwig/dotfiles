@@ -31,8 +31,6 @@
     # ../../modules/dev-localai.nix
   ];
 
-  boot.kernelPackages = pkgs.linuxPackages_6_18;
-
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
