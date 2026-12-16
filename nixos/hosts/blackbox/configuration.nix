@@ -44,13 +44,20 @@
     policy = [ "magic" ];
   };
 
-  services.fprintd.enable = true;
+  services.printing = {
+    enable = true;
+    browsedConf = ''
+      BrowseRemoteProtocols dnssd
+      CreateIPPPrinterQueues Driverless
+      # Use the address returned by Avahi directly, bypassing .local lookup.
+      DNSSDBasedDeviceURIs No
+      IPBasedDeviceURIs IPv4
+    '';
+  };
 
-  # services.avahi = {
-  #   enable = true;
-  #   nssmdns4 = true;
-  #   openFirewall = true;
-  # };
+  services.avahi = {
+    enable = true;
+  };
 
   services.udev.extraRules = ''
     SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0951", ATTR{idProduct}=="170f", GROUP="users", MODE="0660"
