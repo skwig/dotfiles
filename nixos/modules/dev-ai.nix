@@ -1,5 +1,5 @@
 {
-  pkgs,
+  lib,
   pkgs-cuttingedge,
   username,
   dotfiles,
@@ -13,10 +13,24 @@
     # claude-code
   ];
 
+  systemd.services.opencode = {
+    description = "OpenCode shared service";
+    wantedBy = [ "multi-user.target" ];
+    path = [
+      "/etc/profiles/per-user/${username}"
+      "/run/current-system/sw"
+    ];
+    serviceConfig = {
+      User = username;
+      WorkingDirectory = "~";
+      ExecStart = "${lib.getExe pkgs-cuttingedge.opencode} serve --service";
+      Restart = "on-failure";
+      RestartSec = 5;
+    };
+  };
+
   home-manager.users.${username} =
     { config, ... }:
-    let
-    in
     {
       home.file.".config/opencode/opencode.json".source =
         config.lib.file.mkOutOfStoreSymlink /${dotfiles}/opencode/opencode.json;
