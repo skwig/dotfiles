@@ -76,10 +76,15 @@
 
   programs.gpu-screen-recorder = {
     enable = true;
+    ui = {
+      enable = true;
+    };
+    gtk = {
+      enable = true;
+    };
   };
 
   environment.systemPackages = with pkgs; [
-    gpu-screen-recorder-gtk
     handbrake
   ];
 
