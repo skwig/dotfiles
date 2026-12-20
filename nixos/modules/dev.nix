@@ -1,4 +1,9 @@
-{ pkgs, ... }:
+{
+  pkgs,
+  username,
+  dotfiles,
+  ...
+}:
 
 {
   environment.systemPackages = with pkgs; [
@@ -52,6 +57,15 @@
     vimAlias = true;
     viAlias = true;
   };
+
+  home-manager.users.${username} =
+    { config, ... }:
+    {
+      home.file.".config/nvim".source = config.lib.file.mkOutOfStoreSymlink /${dotfiles}/nvim;
+
+      home.file.".local/bin/setup-git".source =
+        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/setup-git.sh;
+    };
 
   virtualisation.docker = {
     enable = true;

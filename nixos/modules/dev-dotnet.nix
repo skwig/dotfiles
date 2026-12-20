@@ -1,6 +1,8 @@
 {
   pkgs,
   pkgs-unstable,
+  username,
+  dotfiles,
   ...
 }:
 
@@ -28,4 +30,20 @@ in
   environment.sessionVariables = {
     DOTNET_ROOT = "${dotnetCombined}/share/dotnet";
   };
+
+  home-manager.users.${username} =
+    { config, ... }:
+    {
+      home.file.".ideavimrc".source = config.lib.file.mkOutOfStoreSymlink /${dotfiles}/ideavim/.ideavimrc;
+
+      home.file.".config/JetBrains/Rider2026.2/rider64.vmoptions".source =
+        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/wayland/rider64.vmoptions;
+
+      home.file.".local/bin/dots-rider-fzf".source =
+        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/dots-rider-fzf.sh;
+      home.file.".local/bin/dots-rider-sln-fzf".source =
+        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/dots-rider-sln-fzf.sh;
+      home.file.".local/bin/dots-rider-picker".source =
+        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/dots-rider-picker.sh;
+    };
 }

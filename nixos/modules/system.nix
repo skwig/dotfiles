@@ -144,54 +144,15 @@
     { config, ... }:
     {
       home.file.".zshrc".source = config.lib.file.mkOutOfStoreSymlink /${dotfiles}/zsh/.zshrc;
-      home.file.".ideavimrc".source = config.lib.file.mkOutOfStoreSymlink /${dotfiles}/ideavim/.ideavimrc;
       home.file.".Xresources".source =
         config.lib.file.mkOutOfStoreSymlink /${dotfiles}/Xresources/.Xresources;
 
-      home.file.".config/nvim".source = config.lib.file.mkOutOfStoreSymlink /${dotfiles}/nvim;
-      home.file.".config/hypr".source = config.lib.file.mkOutOfStoreSymlink /${dotfiles}/hypr;
       home.file.".config/gtk-3.0".source = config.lib.file.mkOutOfStoreSymlink /${dotfiles}/gtk-3.0;
       home.file.".config/gtk-4.0".source = config.lib.file.mkOutOfStoreSymlink /${dotfiles}/gtk-4.0;
       home.file.".config/wezterm".source = config.lib.file.mkOutOfStoreSymlink /${dotfiles}/wezterm;
 
-      home.file.".config/JetBrains/Rider2026.2/rider64.vmoptions".source =
-        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/wayland/rider64.vmoptions;
-
-      home.file.".config/sunshine/sunshine.conf".source =
-        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/sunshine/sunshine.conf;
-
-      home.file.".local/bin/dots-browser".source =
-        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/dots-browser.sh;
-      home.file.".local/bin/dots-cliphist".source =
-        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/dots-cliphist.sh;
-      home.file.".local/bin/dots-launcher".source =
-        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/dots-launcher.sh;
-      home.file.".local/bin/dots-open-webui".source =
-        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/dots-open-webui.sh;
-      home.file.".local/bin/dots-rider-fzf".source =
-        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/dots-rider-fzf.sh;
-      home.file.".local/bin/dots-rider-sln-fzf".source =
-        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/dots-rider-sln-fzf.sh;
-      home.file.".local/bin/dots-rider-picker".source =
-        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/dots-rider-picker.sh;
-      home.file.".local/bin/dots-script-picker".source =
-        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/dots-script-picker.sh;
-      home.file.".local/bin/dots-start".source =
-        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/dots-start.sh;
-      home.file.".local/bin/dots-terminal".source =
-        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/dots-terminal.sh;
-      home.file.".local/bin/gaming".source =
-        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/gaming.sh;
-      home.file.".local/bin/occ".source = config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/occ.sh;
-      home.file.".local/bin/opencode-latest".source =
-        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/opencode-latest.sh;
-      home.file.".local/bin/setup-git".source =
-        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/setup-git.sh;
       home.file.".local/bin/wake-blackbox".source =
         config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/wake-blackbox.sh;
-
-      home.file.".local/bin/dots-focus-layout".source =
-        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/dots-focus-layout.sh;
 
       dconf.settings = {
         "org/gnome/desktop/interface" = {

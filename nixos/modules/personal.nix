@@ -3,6 +3,7 @@
   pkgs-unstable,
   pkgs-pr,
   username,
+  dotfiles,
   ...
 }:
 {
@@ -37,6 +38,13 @@
   programs.steam.enable = true;
   programs.steam.extraCompatPackages = with pkgs; [ proton-ge-bin ];
   # programs.steam.gamescopeSession = true;
+
+  home-manager.users.${username} =
+    { config, ... }:
+    {
+      home.file.".local/bin/gaming".source =
+        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/gaming.sh;
+    };
 
   programs.localsend = {
     enable = true;

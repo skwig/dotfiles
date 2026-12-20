@@ -4,11 +4,35 @@
   pkgs-unstable,
   pkgs-skwig,
   username,
+  dotfiles,
   ...
 }:
 
 {
   imports = [ ./remote-desktop-login ];
+
+  home-manager.users.${username} =
+    { config, ... }:
+    {
+      home.file.".config/hypr".source = config.lib.file.mkOutOfStoreSymlink /${dotfiles}/hypr;
+
+      home.file.".local/bin/dots-browser".source =
+        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/dots-browser.sh;
+      home.file.".local/bin/dots-cliphist".source =
+        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/dots-cliphist.sh;
+      home.file.".local/bin/dots-focus-layout".source =
+        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/dots-focus-layout.sh;
+      home.file.".local/bin/dots-launcher".source =
+        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/dots-launcher.sh;
+      home.file.".local/bin/dots-open-webui".source =
+        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/dots-open-webui.sh;
+      home.file.".local/bin/dots-script-picker".source =
+        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/dots-script-picker.sh;
+      home.file.".local/bin/dots-start".source =
+        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/dots-start.sh;
+      home.file.".local/bin/dots-terminal".source =
+        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/dots-terminal.sh;
+    };
 
   environment.systemPackages = with pkgs-unstable; [
     hyprls

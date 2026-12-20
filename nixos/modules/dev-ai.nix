@@ -42,5 +42,9 @@
         config.lib.file.mkOutOfStoreSymlink "/${dotfiles}/opencode/command/superpowers-executing-plans.md";
       home.file.".config/opencode/command/superpowers-writing-plans.md".source =
         config.lib.file.mkOutOfStoreSymlink "/${dotfiles}/opencode/command/superpowers-writing-plans.md";
+
+      home.file.".local/bin/occ".source = config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/occ.sh;
+      home.file.".local/bin/opencode-latest".source =
+        config.lib.file.mkOutOfStoreSymlink /${dotfiles}/bin/opencode-latest.sh;
     };
 }
