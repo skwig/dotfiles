@@ -126,9 +126,13 @@
   # for USBs
   services.udisks2.enable = true;
 
+  xdg.directories.enable = true;
+
   environment.sessionVariables = {
     TERMINAL = "wezterm";
     BROWSER = "brave";
+
+    XDG_SCREENSHOTS_DIR = "$HOME/Pictures/screenshots";
   };
 
   xdg.mime.defaultApplications = {
