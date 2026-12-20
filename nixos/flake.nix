@@ -1,13 +1,14 @@
 {
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs?ref=nixos-unstable";
     nixpkgs-cuttingedge.url = "github:nixos/nixpkgs?ref=nixos-unstable";
 
-    home-manager.url = "github:nix-community/home-manager?ref=release-26.05";
+    home-manager.url = "github:nix-community/home-manager?ref=release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     skwig-dms.url = "github:Skwig/DankMaterialShell?ref=stable-skwig";
+    skwig-dms.inputs.nixpkgs.follows = "nixpkgs";
 
     librepods.url = "github:kavishdevar/librepods/linux/rust";
     librepods.inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -30,6 +31,7 @@
           "claude-code"
           "cloudflare-warp"
           "discord"
+          "discord-unwrapped"
           "google-chrome"
           "obsidian"
           "rider"
@@ -39,6 +41,7 @@
           "synology-drive-client"
           "vmware-workstation"
           "open-webui"
+          "textual-speedups"
         ];
 
       permittedInsecurePackages = [

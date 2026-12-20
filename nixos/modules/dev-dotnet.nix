@@ -19,7 +19,7 @@ in
   nixpkgs.config.permittedInsecurePackages = [ "dotnet-sdk-7.0.317" ];
 
   environment.systemPackages = with pkgs; [
-    pkgs-unstable.jetbrains.rider
+    pkgs-unstable.rider
     roslyn-ls
     dotnetCombined
     powershell
