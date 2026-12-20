@@ -1,14 +1,26 @@
 local wezterm = require("wezterm")
 local config = wezterm.config_builder()
 
-function OS()
+local function OS()
   return package.config:sub(1, 1) == "\\" and "win" or "unix"
 end
 
-config.font = wezterm.font({
-  family = "JetBrainsMono Nerd Font",
-  harfbuzz_features = { "calt=0", "clig=0", "liga=0" },
-})
+local function jetbrains_mono(weight, style)
+  return wezterm.font({
+    family = "JetBrainsMono Nerd Font",
+    weight = weight,
+    style = style,
+    harfbuzz_features = { "calt=0", "clig=0", "liga=0" },
+  })
+end
+
+config.font = jetbrains_mono()
+config.font_rules = {
+  { intensity = "Bold", italic = false, font = jetbrains_mono("Bold") },
+  { intensity = "Bold", italic = true, font = jetbrains_mono("Bold", "Italic") },
+  { intensity = "Half", italic = false, font = jetbrains_mono("ExtraLight") },
+  { intensity = "Half", italic = true, font = jetbrains_mono("ExtraLight", "Italic") },
+}
 config.font_size = 11
 config.color_scheme = "Vs Code Dark+ (Gogh)"
 config.colors = {
