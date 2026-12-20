@@ -11,6 +11,7 @@
   imports = [
     ./hardware-configuration.nix
     ../../modules/system.nix
+    ../../modules/desktop.nix
     ../../modules/bluetooth.nix
     ../../modules/amd.nix
     # ../../modules/nvidia.nix
@@ -85,6 +86,7 @@
   };
 
   environment.systemPackages = with pkgs; [
+    efibootmgr
     handbrake
   ];
 
@@ -102,5 +104,9 @@
 
       home.file.".config/sunshine/sunshine.conf".source =
         config.lib.file.mkOutOfStoreSymlink /${dotfiles}/sunshine/sunshine.conf;
+
+      home.stateVersion = "24.11";
     };
+
+  system.stateVersion = "24.11";
 }

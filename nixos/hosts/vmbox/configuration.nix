@@ -2,6 +2,7 @@
   config,
   pkgs,
   pkgs-pr,
+  username,
   ...
 }:
 
@@ -10,6 +11,7 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ../../modules/system.nix
+    ../../modules/desktop.nix
     ../../modules/hyprland.nix
     # ../../modules/kde.nix
     ../../modules/dev.nix
@@ -40,6 +42,7 @@
   programs.firefox.enable = true;
 
   environment.systemPackages = with pkgs; [
+    efibootmgr
     pciutils
     virglrenderer
   ];
@@ -47,4 +50,7 @@
   services.qemuGuest.enable = true;
   services.qemuGuest.package = pkgs-unstable.qemu_kvm.ga;
   services.spice-vdagentd.enable = true;
+
+  home-manager.users.${username}.home.stateVersion = "24.11";
+  system.stateVersion = "24.11";
 }

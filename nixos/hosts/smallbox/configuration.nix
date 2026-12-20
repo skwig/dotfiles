@@ -11,6 +11,7 @@
   imports = [
     ./hardware-configuration.nix
     ../../modules/system.nix
+    ../../modules/desktop.nix
     ../../modules/bluetooth.nix
     ../../modules/amd.nix
     # ../../modules/nvidia.nix
@@ -45,6 +46,7 @@
   # services.fprintd.enable = true;
 
   environment.systemPackages = with pkgs; [
+    efibootmgr
     impala
     moonlight-qt
     sshfs
@@ -83,5 +85,9 @@
 
       home.file.".config/hypr-custom/hyprland.monitors.lua".source =
         config.lib.file.mkOutOfStoreSymlink /${dotfiles}/hypr/hyprland.monitors.${hostname}.lua;
+
+      home.stateVersion = "24.11";
     };
+
+  system.stateVersion = "24.11";
 }
