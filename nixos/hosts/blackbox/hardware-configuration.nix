@@ -23,6 +23,7 @@
     "sd_mod"
   ];
   boot.initrd.kernelModules = [ ];
+  boot.kernelParams = [ "consoleblank=360" ];
   boot.kernelModules = [
     "kvm-amd"
     "amdgpu"
