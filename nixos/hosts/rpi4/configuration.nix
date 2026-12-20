@@ -57,7 +57,6 @@
     nixd
     nixfmt
     git
-    git-lfs
     gh
     lazygit
     lazydocker
