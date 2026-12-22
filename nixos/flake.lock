@@ -207,11 +207,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1786710214,
-        "narHash": "sha256-V5exid1GcipvgyhXwsQwlqYs71cAtgHyxGfWVeOhDXg=",
+        "lastModified": 1797932517,
+        "narHash": "sha256-VuwyXavgMc3xjoCbZiU4Nj6kxxKaCGzVxXJE8P6LRlA=",
         "owner": "Skwig",
         "repo": "DankMaterialShell",
-        "rev": "df7a33e3efde68f2b6b437a20b5e37607fe53ac8",
+        "rev": "05a6b47383f8545c75c381c9022fb2fab9c0bc9e",
         "type": "github"
       },
       "original": {
