@@ -70,10 +70,6 @@
     };
   };
 
-  services.cloudflare-warp = {
-    enable = true;
-  };
-
   home-manager.users.${username} =
     { config, ... }:
     {
