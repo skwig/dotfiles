@@ -1,4 +1,5 @@
-#!/usr/bin/env sh
+#!/usr/bin/env bash
 
-app=$(skwig-dms-app-picker) || exit
-dots-start $app
+mapfile -d '' -t app < <(skwig-dms-app-picker)
+[ "${#app[@]}" -gt 0 ] || exit 1
+dots-start "${app[@]}"
